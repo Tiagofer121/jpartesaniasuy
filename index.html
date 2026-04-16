@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JP Artesanías UY — El ritual del mate, hecho con identidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- ============================================================
+     ⚠️  GUÍA DE PERSONALIZACIÓN — LEÉ ANTES DE TOCAR CÓDIGO
+     ============================================================
+     Cada bloque tiene un comentario CAMBIAR / MANTENER / OPCIONAL
+     CAMBIAR   → tenés que reemplazar con tu contenido real
+     MANTENER  → no toques esto, es estructura/diseño
+     OPCIONAL  → podés adaptar si querés
+     ============================================================ -->
+
+<style>
+/* ============================================================
+   MANTENER — Variables de marca y reset base
+   ============================================================ */
+:root {
+  --azul:      #02293A;   /* Color principal de marca — MANTENER */
+  --azul-claro:#0a3d57;
+  --dorado:    #C9A84C;   /* Acento premium — MANTENER */
+  --dorado-claro: #e4c87a;
+  --beige:     #F5F0E8;   /* Fondo secciones — MANTENER */
+  --beige-oscuro: #ede5d4;
+  --blanco:    #FDFAF5;   /* Base cálida — MANTENER */
+  --texto:     #1a1a1a;
+  --texto-gris:#6b6157;
+  --radio:     12px;
+  --sombra:    0 4px 24px rgba(2,41,58,0.10);
+  --sombra-hover: 0 8px 40px rgba(2,41,58,0.18);
+  /* CAMBIAR — número de WhatsApp */
+  --whatsapp-number: "59899000000"; /* Reemplazá con tu número real */
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--blanco);
+  color: var(--texto);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   MANTENER — Tipografía base
+   ============================================================ */
+h1, h2, h3, h4 {
+  font-family: 'Playfair Display', Georgia, serif;
+  line-height: 1.2;
+  color: var(--azul);
+}
+h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 700; }
+h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 600; }
+h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
+
+p { font-size: 1rem; color: var(--texto-gris); }
+
+a { text-decoration: none; color: inherit; }
+
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ============================================================
+   MANTENER — Botones
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  letter-spacing: 0.02em;
+}
+.btn-primary {
+  background: var(--azul);
+  color: var(--blanco);
+  border-color: var(--azul);
+}
+.btn-primary:hover {
+  background: var(--azul-claro);
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-hover);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--azul);
+  border-color: var(--azul);
+}
+.btn-secondary:hover {
+  background: var(--azul);
+  color: var(--blanco);
+  transform: translateY(-2px);
+}
+.btn-dorado {
+  background: var(--dorado);
+  color: var(--azul);
+  border-color: var(--dorado);
+}
+.btn-dorado:hover {
+  background: var(--dorado-claro);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(201,168,76,0.35);
+}
+
+/* ============================================================
+   MANTENER — Navbar
+   ============================================================ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: rgba(2,41,58,0.97);
+  backdrop-filter: blur(12px);
+  padding: 0 5%;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--blanco);
+  letter-spacing: 0.02em;
+}
+/* CAMBIAR — "JP Artesanías" por el nombre exacto de tu marca */
+.nav-logo span { color: var(--dorado); }
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  color: rgba(253,250,245,0.8);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.2s;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.nav-links a:hover { color: var(--dorado); }
+
+.nav-cta {
+  background: var(--dorado);
+  color: var(--azul) !important;
+  padding: 8px 22px;
+  border-radius: 50px;
+  font-weight: 600 !important;
+}
+.nav-cta:hover { background: var(--dorado-claro) !important; color: var(--azul) !important; }
+
+/* ============================================================
+   MANTENER — Hero
+   ============================================================ */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-top: 70px;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  /* CAMBIAR — reemplazá este URL por tu foto principal del IG:
+     foto sugerida: mate + termo + mano + fondo natural cálido
+     Dimensiones recomendadas: 1920×1080px o más
+     Actualmente usa Unsplash como placeholder */
+  background: url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1920&q=80') center/cover no-repeat;
+  filter: brightness(0.45);
+}
+
+/* OPCIONAL — Overlay con gradiente azul marca */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(2,41,58,0.85) 0%,
+    rgba(2,41,58,0.4) 60%,
+    rgba(201,168,76,0.15) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  padding: 0 5%;
+  animation: fadeUp 1s ease both;
+}
+
+/* CAMBIAR — Línea decorativa dorada: podés agregar tu tagline corto aquí */
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--dorado);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--dorado);
+}
+
+/* CAMBIAR — Título principal del hero */
+.hero-title {
+  color: var(--blanco);
+  margin-bottom: 20px;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+.hero-title em {
+  color: var(--dorado);
+  font-style: italic;
+}
+
+/* CAMBIAR — Subtítulo del hero */
+.hero-subtitle {
+  font-size: 1.2rem;
+  color: rgba(253,250,245,0.85);
+  margin-bottom: 40px;
+  font-weight: 300;
+  max-width: 500px;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* MANTENER — Badge de garantía */
+.hero-badge {
+  position: absolute;
+  bottom: 60px;
+  right: 5%;
+  background: rgba(253,250,245,0.12);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(201,168,76,0.4);
+  border-radius: var(--radio);
+  padding: 16px 24px;
+  color: var(--blanco);
+  font-size: 0.85rem;
+  text-align: center;
+  z-index: 2;
+}
+.hero-badge strong {
+  display: block;
+  font-size: 1.4rem;
+  color: var(--dorado);
+  font-family: 'Playfair Display', serif;
+}
+
+/* ============================================================
+   MANTENER — Sección genérica
+   ============================================================ */
+section {
+  padding: 90px 5%;
+}
+.section-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--dorado);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: 12px;
+}
+.section-title {
+  margin-bottom: 16px;
+}
+.section-desc {
+  font-size: 1.05rem;
+  color: var(--texto-gris);
+  max-width: 560px;
+  margin-bottom: 48px;
+}
+.text-center {
+  text-align: center;
+}
+.text-center .section-desc {
+  margin: 0 auto 48px;
+}
+
+/* ============================================================
+   MANTENER — Sección Categorías
+   ============================================================ */
+#categorias {
+  background: var(--blanco);
+}
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.categoria-card {
+  position: relative;
+  border-radius: var(--radio);
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  cursor: pointer;
+  box-shadow: var(--sombra);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.categoria-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sombra-hover);
+}
+.categoria-card img {
+  transition: transform 0.5s ease;
+}
+.categoria-card:hover img {
+  transform: scale(1.06);
+}
+.categoria-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(2,41,58,0.85) 0%, transparent 55%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+  transition: background 0.3s;
+}
+.categoria-card:hover .categoria-overlay {
+  background: linear-gradient(to top, rgba(2,41,58,0.92) 0%, rgba(2,41,58,0.2) 55%);
+}
+.categoria-nombre {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--blanco);
+  margin-bottom: 4px;
+}
+.categoria-ver {
+  font-size: 0.8rem;
+  color: var(--dorado);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: all 0.3s ease;
+}
+.categoria-card:hover .categoria-ver {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   MANTENER — Sección Kits
+   ============================================================ */
+#kits {
+  background: var(--beige);
+  position: relative;
+  overflow: hidden;
+}
+#kits::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: rgba(201,168,76,0.08);
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.kit-card {
+  background: var(--blanco);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+.kit-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--sombra-hover);
+}
+.kit-card.destacado {
+  border: 2px solid var(--dorado);
+}
+.kit-badge {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: var(--dorado);
+  color: var(--azul);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  z-index: 2;
+}
+.kit-imagen {
+  height: 240px;
+  overflow: hidden;
+  position: relative;
+}
+/* CAMBIAR — estas imágenes son placeholders de Unsplash.
+   Reemplazá cada URL con fotos REALES de tus kits armados (no piezas sueltas).
+   Importante: fotografiá los kits completos, bien presentados, con buena luz. */
+.kit-imagen img { transition: transform 0.5s ease; }
+.kit-card:hover .kit-imagen img { transform: scale(1.05); }
+
+.kit-info {
+  padding: 24px;
+}
+.kit-nombre {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--azul);
+  margin-bottom: 8px;
+}
+.kit-desc {
+  font-size: 0.9rem;
+  color: var(--texto-gris);
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+.kit-items {
+  list-style: none;
+  margin-bottom: 20px;
+}
+/* CAMBIAR — los ítems de cada kit con lo que realmente incluye */
+.kit-items li {
+  font-size: 0.85rem;
+  color: var(--texto-gris);
+  padding: 3px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.kit-items li::before {
+  content: '';
+  display: block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--dorado);
+  flex-shrink: 0;
+}
+.kit-precio {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+/* CAMBIAR — precios reales de cada kit */
+.kit-precio-valor {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--azul);
+}
+.kit-precio-moneda {
+  font-size: 1rem;
+  color: var(--texto-gris);
+  font-weight: 500;
+}
+
+/* ============================================================
+   MANTENER — Sección "Por qué elegirnos"
+   ============================================================ */
+#porque {
+  background: var(--azul);
+  position: relative;
+  overflow: hidden;
+}
+#porque::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: -80px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: rgba(201,168,76,0.06);
+}
+#porque .section-label { color: var(--dorado); }
+#porque .section-title { color: var(--blanco); }
+#porque .section-desc { color: rgba(253,250,245,0.7); }
+
+.porque-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+.porque-item {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  animation: fadeUp 0.6s ease both;
+}
+.porque-icono {
+  width: 56px; height: 56px;
+  border-radius: 12px;
+  background: rgba(201,168,76,0.15);
+  border: 1px solid rgba(201,168,76,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+.porque-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  color: var(--blanco);
+  margin-bottom: 6px;
+}
+/* CAMBIAR — los textos de cada razón para elegirnos.
+   Idealmente estas frases deberían reflejar lo que YA decís en tu IG */
+.porque-texto {
+  font-size: 0.9rem;
+  color: rgba(253,250,245,0.65);
+  line-height: 1.7;
+}
+
+/* ============================================================
+   MANTENER — Galería lifestyle
+   ============================================================ */
+#galeria {
+  background: var(--beige);
+}
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(2, 260px);
+  gap: 16px;
+}
+/* CAMBIAR — todas las imágenes de galería.
+   Usá fotos del IG: momentos reales, personas usando mate, campo/atardecer.
+   NO fotos de catálogo frío. */
+.galeria-item { border-radius: var(--radio); overflow: hidden; cursor: pointer; }
+.galeria-item img { transition: transform 0.5s ease; }
+.galeria-item:hover img { transform: scale(1.05); }
+.g1 { grid-column: span 5; grid-row: span 2; }
+.g2 { grid-column: span 4; }
+.g3 { grid-column: span 3; }
+.g4 { grid-column: span 4; }
+.g5 { grid-column: span 3; }
+
+/* ============================================================
+   MANTENER — Historia de marca
+   ============================================================ */
+#historia {
+  background: var(--blanco);
+}
+.historia-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.historia-img {
+  position: relative;
+}
+.historia-foto {
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4/5;
+}
+/* CAMBIAR — foto de quien hace los productos (el artesano/la artesana) */
+.historia-deco {
+  position: absolute;
+  bottom: -24px; right: -24px;
+  width: 180px; height: 180px;
+  border-radius: 12px;
+  background: var(--beige);
+  border: 3px solid var(--blanco);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+.historia-firma {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-style: italic;
+  color: var(--dorado);
+  margin-top: 24px;
+  /* CAMBIAR — "JP" por tus iniciales o nombre artístico */
+}
+/* CAMBIAR — todo el texto de historia: quién hacés los productos,
+   tu inspiración, de dónde venís, qué hace únicos a tus productos */
+
+/* ============================================================
+   MANTENER — Tienda / Productos
+   ============================================================ */
+#tienda {
+  background: var(--beige);
+}
+.filtros {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+.filtro-btn {
+  padding: 8px 24px;
+  border-radius: 50px;
+  border: 1.5px solid rgba(2,41,58,0.2);
+  background: transparent;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--texto-gris);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.filtro-btn.activo, .filtro-btn:hover {
+  background: var(--azul);
+  color: var(--blanco);
+  border-color: var(--azul);
+}
+.productos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.producto-card {
+  background: var(--blanco);
+  border-radius: var(--radio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+.producto-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--sombra-hover);
+}
+.producto-img {
+  height: 200px;
+  overflow: hidden;
+  position: relative;
+  background: var(--beige);
+}
+/* CAMBIAR — imágenes de productos con fotos reales del IG */
+.producto-img img { transition: transform 0.4s ease; }
+.producto-card:hover .producto-img img { transform: scale(1.08); }
+.producto-tag {
+  position: absolute;
+  top: 12px; left: 12px;
+  background: var(--azul);
+  color: var(--blanco);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 50px;
+  text-transform: uppercase;
+}
+.producto-info {
+  padding: 18px;
+}
+/* CAMBIAR — nombre y precio de cada producto */
+.producto-nombre {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  color: var(--azul);
+  margin-bottom: 6px;
+}
+.producto-precio {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--azul);
+  margin-bottom: 14px;
+  font-family: 'Playfair Display', serif;
+}
+
+/* ============================================================
+   MANTENER — Página de producto (modal)
+   ============================================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2,41,58,0.7);
+  backdrop-filter: blur(6px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+.modal-overlay.abierto {
+  opacity: 1;
+  visibility: visible;
+}
+.modal {
+  background: var(--blanco);
+  border-radius: 20px;
+  max-width: 900px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.modal-galeria {
+  padding: 24px;
+  background: var(--beige);
+  border-radius: 20px 0 0 20px;
+}
+/* CAMBIAR — la imagen principal del carrusel */
+.modal-img-principal {
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 1;
+  margin-bottom: 12px;
+}
+.modal-thumbnails {
+  display: flex;
+  gap: 8px;
+}
+.modal-thumb {
+  width: 60px; height: 60px;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+.modal-thumb.activo { border-color: var(--dorado); }
+
+.modal-info {
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+/* CAMBIAR — toda la info del producto: nombre, descripción, beneficios, precio */
+.modal-nombre {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: var(--azul);
+}
+.modal-desc {
+  font-size: 0.95rem;
+  color: var(--texto-gris);
+  line-height: 1.8;
+}
+.modal-beneficios {
+  list-style: none;
+}
+.modal-beneficios li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--texto-gris);
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+.modal-beneficios li::before {
+  content: '✓';
+  color: var(--dorado);
+  font-weight: 700;
+  font-size: 1rem;
+}
+.modal-precio {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--azul);
+}
+.modal-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.modal-cerrar {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.9);
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--azul);
+  z-index: 10;
+  transition: background 0.2s;
+}
+.modal-cerrar:hover { background: var(--beige); }
+
+/* ============================================================
+   MANTENER — WhatsApp flotante
+   ============================================================ */
+.whatsapp-float {
+  position: fixed;
+  bottom: 32px; right: 32px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.whatsapp-bubble {
+  background: var(--blanco);
+  color: var(--azul);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 50px;
+  box-shadow: var(--sombra-hover);
+  border: 1px solid rgba(2,41,58,0.12);
+  white-space: nowrap;
+  animation: fadeRight 0.5s ease both;
+}
+.whatsapp-btn {
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: #25D366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+  transition: transform 0.3s, box-shadow 0.3s;
+  flex-shrink: 0;
+}
+.whatsapp-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 32px rgba(37,211,102,0.5);
+}
+/* CAMBIAR — el número de WhatsApp en el href del botón (ver HTML abajo) */
+.whatsapp-btn svg { width: 30px; height: 30px; fill: white; }
+
+/* ============================================================
+   MANTENER — Footer
+   ============================================================ */
+footer {
+  background: var(--azul);
+  color: rgba(253,250,245,0.7);
+  padding: 60px 5% 30px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+.footer-marca h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--blanco);
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+}
+.footer-marca h3 span { color: var(--dorado); }
+.footer-marca p { font-size: 0.88rem; line-height: 1.8; max-width: 280px; }
+/* CAMBIAR — descripción de marca en footer */
+.footer-col h4 {
+  font-family: 'Playfair Display', serif;
+  color: var(--blanco);
+  font-size: 1rem;
+  margin-bottom: 16px;
+}
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 10px; }
+.footer-col a {
+  font-size: 0.88rem;
+  color: rgba(253,250,245,0.6);
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--dorado); }
+.footer-bottom {
+  border-top: 1px solid rgba(253,250,245,0.1);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+/* CAMBIAR — año y nombre legal */
+.footer-bottom p { font-size: 0.82rem; }
+.footer-social {
+  display: flex;
+  gap: 16px;
+}
+.footer-social a {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(253,250,245,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(253,250,245,0.6);
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+.footer-social a:hover {
+  border-color: var(--dorado);
+  color: var(--dorado);
+}
+  section#porque div {
+    display:grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items:start;
+
+  }
+
+
+
+/* ============================================================
+   MANTENER — Animaciones
+   ============================================================ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ============================================================
+   MANTENER — Responsive
+   ============================================================ */
+@media (max-width: 1024px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .productos-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  nav { padding: 0 4%; }
+  .nav-links { display: none; }
+  .hero-btns { flex-direction: column; }
+  .hero-badge { display: none; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .porque-grid { grid-template-columns: 1fr; }
+  .historia-inner { grid-template-columns: 1fr; }
+  .galeria-grid { grid-template-columns: repeat(2,1fr); grid-template-rows: auto; }
+  .g1,.g2,.g3,.g4,.g5 { grid-column: span 1; grid-row: span 1; }
+  .modal { grid-template-columns: 1fr; }
+  .modal-galeria { border-radius: 20px 20px 0 0; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+  .whatsapp-bubble { display: none; }
+  section { padding: 60px 4%; }
+  .productos-grid { grid-template-columns: repeat(2,1fr); }
+  section#porque div { display: flex;;gap: 5px;align-items: center; flex-direction: column;}
+  .porque-texto { font-size: 0.9rem; color: rgba(253, 250, 245, 0.65);line-height: 1.7;text-align: center;}
+  .section-desc {font-size: 1.05rem; color: var(--texto-gris);max-width: 560px;margin-bottom: 48px; text-align: center;
+}
+    
+    }
+
+@media (max-width: 480px) {
+  .productos-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVBAR
+     CAMBIAR: "JP" → tus iniciales exactas / nombre real
+     CAMBIAR: links → apuntar a secciones reales de tu web
+     ============================================================ -->
+<nav>
+  <div class="nav-logo">
+    <!-- CAMBIAR → nombre/logo de tu marca -->
+    JP <span>Artesanías</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#tienda">Tienda</a></li>
+    <li><a href="#kits">Kits</a></li>
+    <li><a href="#historia">Historia</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <!-- CAMBIAR → número real de WhatsApp (formato internacional sin +) -->
+    <li><a href="https://wa.me/59899000000" target="_blank" class="nav-cta">Escribinos</a></li>
+  </ul>
+</nav>
+
+<!-- ============================================================
+     HERO
+     CAMBIAR: título, subtítulo, y URL de imagen de fondo en CSS (.hero-bg)
+     ============================================================ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <!-- CAMBIAR → tagline corto o slogan de tu marca -->
+      Artesanía Uruguaya
+    </div>
+    <!-- CAMBIAR → título principal. Este es el copy más importante de tu web -->
+    <h1 class="hero-title">El ritual del mate,<br><em>hecho con identidad</em></h1>
+    <!-- CAMBIAR → subtítulo hero -->
+    <p class="hero-subtitle">Artesanía uruguaya con estilo único. Cada pieza, única como vos.</p>
+    <div class="hero-btns">
+      <a href="#tienda" class="btn btn-primary">Ver colección</a>
+      <a href="#kits" class="btn btn-secondary" style="color:var(--blanco); border-color:rgba(253,250,245,0.5)">Armar tu kit</a>
+    </div>
+  </div>
+  <!-- CAMBIAR → stat de confianza: seguidores en IG, años de experiencia, etc. -->
+  <div class="hero-badge">
+    <strong>100%</strong>
+    Hecho a mano<br>en Uruguay
+  </div>
+</section>
+
+<!-- ============================================================
+     CATEGORÍAS
+     CAMBIAR: cada imagen (src), nombre de categoría y cantidad de productos
+     ============================================================ -->
+<section id="categorias">
+  <div style="text-align:center; margin-bottom:48px;">
+    <p class="section-label">Nuestros productos</p>
+    <h2 class="section-title">Encontrá lo que buscás</h2>
+  </div>
+  <div class="grid-4">
+
+    <!-- CAMBIAR → foto real de mates del IG (recomendado: 600×800px, luz natural) -->
+    <div class="categoria-card" onclick="filtrarCategoria('mates')">
+      <img src="https://instagram.fmvd2-1.fna.fbcdn.net/v/t51.82787-15/670276690_18069313025398326_758302208673905350_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=107&ig_cache_key=Mzg3NjEzODkyOTA4MzA0MDU5NzE4MDY5MzEzMDE5Mzk4MzI2.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjU0MHg5NjAuc2RyLkMzIn0%3D&_nc_ohc=VvEBdeYEdZAQ7kNvwFW4sNK&_nc_oc=Adp8GbGQHCOYL7wa1ZJzYJ5fsAkaUc5_dFAO4zXEn7bSNyKUHoX1P2vVZ8pU5aDbzZY&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fmvd2-1.fna&_nc_gid=LYh7sy9Xh7ovn1H-qETNEg&_nc_ss=7a32e&oh=00_Af2G5oNw8fZzLJoqp7uAiXhExgtVd_vyE9z_w7xc8YzKwA&oe=69E73A84" alt="Mates artesanales">
+      <div class="categoria-overlay">
+        <div class="categoria-nombre">Mates</div>
+        <div class="categoria-ver">Ver todos →</div>
+      </div>
+    </div>
+
+    <!-- CAMBIAR → foto real de bombillas -->
+    <div class="categoria-card" onclick="filtrarCategoria('bombillas')">
+      <img src="https://instagram.fmvd3-1.fna.fbcdn.net/v/t51.82787-15/658763446_18064352369398326_1188769021464353086_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=104&ig_cache_key=Mzg2MDYzMjc5NDM0MzMxMzMyODE4MDY0MzUyMzYzMzk4MzI2.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjExNzl4MjA5Ni5zZHIuQzMifQ%3D%3D&_nc_ohc=ib5MF0Ft-HUQ7kNvwHksj4m&_nc_oc=AdreAaPRPt55-IOpKaScmAweE-i8Xgn_3SLLMtTvyTC0Nl-x3yL3wMd9jvoawTYIfHQ&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fmvd3-1.fna&_nc_gid=wc6TWXgb0GIIhk0ge5_UKA&_nc_ss=7a32e&oh=00_Af0bRAIpGPs1DK9UkJygDts9r2xJqEjcTaiO61HVYjVYXQ&oe=69E7209B" alt="Bombillas artesanales">
+      <div class="categoria-overlay">
+        <div class="categoria-nombre">Bombillas</div>
+        <div class="categoria-ver">Ver todas →</div>
+      </div>
+    </div>
+
+    <!-- CAMBIAR → foto real de  materas -->
+    <div class="categoria-card" onclick="filtrarCategoria('termos')">
+      <img src="https://instagram.fmvd1-1.fna.fbcdn.net/v/t51.71878-15/670233365_2521950321570683_7683594395360786594_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=103&ig_cache_key=Mzg3MzIzODUyMjY2OTE3ODI1Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjY0MHgxMTM2LnNkci5DMyJ9&_nc_ohc=zlcWeWqusVcQ7kNvwFuONas&_nc_oc=AdqZeLjrxKbtkPNlUDbar86KaKU-jQntemgr4aw49zX-h_J4Mqgpqcpbw7pjr1tmE4Q&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fmvd1-1.fna&_nc_gid=LYh7sy9Xh7ovn1H-qETNEg&_nc_ss=7a32e&oh=00_Af2CLMOw9OKmICYbUw-D6QmaIGQGvlZTG-duFw7OY8O7xw&oe=69E7258B" alt="Termos artesanales">
+      <div class="categoria-overlay">
+        <div class="categoria-nombre">Materas</div>
+        <div class="categoria-ver">Ver todos →</div>
+      </div>
+    </div>
+
+    <!-- CAMBIAR → foto real de kits -->
+    <div class="categoria-card" onclick="filtrarCategoria('kits')">
+      <img src="https://instagram.fmvd3-1.fna.fbcdn.net/v/t51.82787-15/657312773_18065659289398326_9086622405830735798_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&ig_cache_key=Mzg2Mjk3NDE2MTYzOTg3OTUwMg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjE0NDB4MTgwMC5zZHIuQzMifQ%3D%3D&_nc_ohc=YyGld7dzLFEQ7kNvwFB-Lgr&_nc_oc=Adpj4kbYe09AMLy21baQXROi6e486Ep3bTPnxS9tfPgYQxt37BUaEn7GbSoGMf733dY&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fmvd3-1.fna&_nc_gid=LYh7sy9Xh7ovn1H-qETNEg&_nc_ss=7a32e&oh=00_Af090nN-0IQxzBciCQP5MUqqDMkNSJkVX0Tjszw-2OJtyw&oe=69E72937" alt="Kits de mate">
+      <div class="categoria-overlay">
+        <div class="categoria-nombre">Kits</div>
+        <div class="categoria-ver">Ver todos →</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     KITS — sección más importante para ventas
+     CAMBIAR: fotos, nombres, descripciones, ítems incluidos y PRECIOS
+     ============================================================ -->
+<section id="kits">
+  <div style="text-align:center; margin-bottom:56px;">
+    <p class="section-label">Los más vendidos</p>
+    <h2 class="section-title">Armá tu kit perfecto</h2>
+    <p class="section-desc">Todo lo que necesitás para el ritual del mate, en un solo lugar. Ideales para regalar o para vos.</p>
+  </div>
+  <div class="grid-3">
+
+    <!-- KIT BÁSICO — CAMBIAR todo: foto, ítems incluidos, precio -->
+    <div class="kit-card" onclick="abrirProducto('kit-basico')">
+      <div class="kit-imagen">
+        <!-- CAMBIAR → foto del kit básico armado, no piezas sueltas -->
+        <img src="https://instagram.fmvd3-1.fna.fbcdn.net/v/t51.82787-15/657312773_18065659289398326_9086622405830735798_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&ig_cache_key=Mzg2Mjk3NDE2MTYzOTg3OTUwMg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjE0NDB4MTgwMC5zZHIuQzMifQ%3D%3D&_nc_ohc=YyGld7dzLFEQ7kNvwFB-Lgr&_nc_oc=Adpj4kbYe09AMLy21baQXROi6e486Ep3bTPnxS9tfPgYQxt37BUaEn7GbSoGMf733dY&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fmvd3-1.fna&_nc_gid=LYh7sy9Xh7ovn1H-qETNEg&_nc_ss=7a32e&oh=00_Af090nN-0IQxzBciCQP5MUqqDMkNSJkVX0Tjszw-2OJtyw&oe=69E72937" alt="Kit básico de mate">
+      </div>
+      <div class="kit-info">
+        <h3 class="kit-nombre">Kit Básico</h3>
+        <!-- CAMBIAR → descripción corta real del kit -->
+        <p class="kit-desc">Lo esencial para empezar a matear con estilo artesanal.</p>
+        <ul class="kit-items">
+          <!-- CAMBIAR → ítems reales que incluye este kit -->
+          <li>Mate artesanal calabaza</li>
+          <li>Bombilla alpaca</li>
+          <li>Funda de cuero</li>
+        </ul>
+        <div class="kit-precio">
+          <span class="kit-precio-moneda">$</span>
+          <!-- CAMBIAR → precio real en UYU -->
+          <span class="kit-precio-valor">890</span>
+        </div>
+        <a href="#" class="btn btn-secondary" style="width:100%; justify-content:center; font-size:0.9rem; padding:12px 24px;">Ver kit</a>
+      </div>
+    </div>
+
+    <!-- KIT COMPLETO — CAMBIAR todo: foto, ítems, precio -->
+    <div class="kit-card destacado" onclick="abrirProducto('kit-completo')">
+      <div class="kit-badge">Más popular</div>
+      <div class="kit-imagen">
+        <!-- CAMBIAR → foto del kit completo armado, con buena presentación -->
+        <img src="https://instagram.fmvd3-1.fna.fbcdn.net/v/t51.82787-15/657312773_18065659289398326_9086622405830735798_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&ig_cache_key=Mzg2Mjk3NDE2MTYzOTg3OTUwMg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjE0NDB4MTgwMC5zZHIuQzMifQ%3D%3D&_nc_ohc=YyGld7dzLFEQ7kNvwFB-Lgr&_nc_oc=Adpj4kbYe09AMLy21baQXROi6e486Ep3bTPnxS9tfPgYQxt37BUaEn7GbSoGMf733dY&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fmvd3-1.fna&_nc_gid=LYh7sy9Xh7ovn1H-qETNEg&_nc_ss=7a32e&oh=00_Af090nN-0IQxzBciCQP5MUqqDMkNSJkVX0Tjszw-2OJtyw&oe=69E72937" alt="Kit completo de mate">
+      </div>
+      <div class="kit-info">
+        <h3 class="kit-nombre">Kit Completo</h3>
+        <!-- CAMBIAR → descripción real -->
+        <p class="kit-desc">La experiencia gaucha completa: mate, bombilla, termo y matera.</p>
+        <ul class="kit-items">
+          <!-- CAMBIAR → ítems reales -->
+          <li>Mate artesanal premium</li>
+          <li>Bombilla plateada</li>
+          <li>Termo 1L</li>
+          <li>Matera de cuero</li>
+        </ul>
+        <div class="kit-precio">
+          <span class="kit-precio-moneda">$</span>
+          <!-- CAMBIAR → precio real -->
+          <span class="kit-precio-valor">1.890</span>
+        </div>
+        <a href="#" class="btn btn-dorado" style="width:100%; justify-content:center; font-size:0.9rem; padding:12px 24px;">Ver kit</a>
+      </div>
+    </div>
+
+    <!-- KIT REGALO — CAMBIAR todo: foto, ítems, precio -->
+    <div class="kit-card" onclick="abrirProducto('kit-regalo')">
+      <div class="kit-imagen">
+        <!-- CAMBIAR → foto del kit regalo bien presentado, idealmente con packaging -->
+        <img src="https://instagram.fmvd3-1.fna.fbcdn.net/v/t51.82787-15/657312773_18065659289398326_9086622405830735798_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&ig_cache_key=Mzg2Mjk3NDE2MTYzOTg3OTUwMg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjE0NDB4MTgwMC5zZHIuQzMifQ%3D%3D&_nc_ohc=YyGld7dzLFEQ7kNvwFB-Lgr&_nc_oc=Adpj4kbYe09AMLy21baQXROi6e486Ep3bTPnxS9tfPgYQxt37BUaEn7GbSoGMf733dY&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fmvd3-1.fna&_nc_gid=LYh7sy9Xh7ovn1H-qETNEg&_nc_ss=7a32e&oh=00_Af090nN-0IQxzBciCQP5MUqqDMkNSJkVX0Tjszw-2OJtyw&oe=69E72937" alt="Kit regalo de mate">
+      </div>
+      <div class="kit-info">
+        <h3 class="kit-nombre">Kit Regalo</h3>
+        <!-- CAMBIAR → descripción real -->
+        <p class="kit-desc">Packaging especial para sorprender con identidad gaucha.</p>
+        <ul class="kit-items">
+          <!-- CAMBIAR → ítems reales -->
+          <li>Mate artesanal selección</li>
+          <li>Bombilla dorada</li>
+          <li>Caja de madera grabada</li>
+          <li>Tarjeta personalizada</li>
+        </ul>
+        <div class="kit-precio">
+          <span class="kit-precio-moneda">$</span>
+          <!-- CAMBIAR → precio real -->
+          <span class="kit-precio-valor">2.490</span>
+        </div>
+        <a href="#" class="btn btn-secondary" style="width:100%; justify-content:center; font-size:0.9rem; padding:12px 24px;">Ver kit</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     POR QUÉ ELEGIRNOS — Sección emocional de confianza
+     CAMBIAR: los 4 textos con tus propias palabras. Estos deben resonar
+     con lo que ya comunica tu IG. No seas genérico.
+     ============================================================ -->
+<section id="porque">
+  <div >
+    <div>
+      <p class="section-label">La diferencia JP</p>
+      <!-- CAMBIAR → título que conecte emocionalmente con tu marca -->
+      <h2 class="section-title" style="color:var(--blanco)">Más que un mate.<br>Una identidad.</h2>
+      <!-- CAMBIAR → texto que explique por qué tu artesanía vale lo que vale -->
+      <p class="section-desc" style="color:rgba(253,250,245,0.7); margin-bottom:0">Cada pieza que sale de nuestras manos lleva la esencia del campo uruguayo, la tradición gaucha y el cuidado de quien entiende que el mate es mucho más que una infusión.</p>
+    </div>
+    <div class="porque-grid">
+
+      <!-- CAMBIAR → icono y texto de cada diferenciador -->
+      <div class="porque-item">
+        <div class="porque-icono">🤲</div>
+        <div>
+          <!-- CAMBIAR → título y descripción del diferenciador 1 -->
+          <div class="porque-titulo">Hecho a mano</div>
+          <p class="porque-texto">Cada pieza es trabajada con dedicación artesanal. Sin producción en serie, sin moldes industriales.</p>
+        </div>
+      </div>
+
+      <div class="porque-item">
+        <div class="porque-icono">✨</div>
+        <div>
+          <!-- CAMBIAR → diferenciador 2 -->
+          <div class="porque-titulo">Cada pieza es única</div>
+          <p class="porque-texto">No hay dos iguales. La variación natural de los materiales hace que tu mate sea genuinamente irrepetible.</p>
+        </div>
+      </div>
+
+      <div class="porque-item">
+        <div class="porque-icono">🌿</div>
+        <div>
+          <!-- CAMBIAR → diferenciador 3 -->
+          <div class="porque-titulo">Tradición gaucha</div>
+          <p class="porque-texto">Inspirados en la identidad del campo uruguayo. Diseño que respeta el origen y lo lleva al presente.</p>
+        </div>
+      </div>
+
+      <div class="porque-item">
+        <div class="porque-icono">🇺🇾</div>
+        <div>
+          <!-- CAMBIAR → diferenciador 4 -->
+          <div class="porque-titulo">100% uruguayo</div>
+          <p class="porque-texto">Diseñado y fabricado en Uruguay. Apoyar este proyecto es apoyar el trabajo artesanal local.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     GALERÍA LIFESTYLE
+     CAMBIAR: las 5 imágenes con fotos reales del IG
+     Tipo: momentos reales, personas tomando mate, atardecer en campo,
+     manos trabajando, materiales. NO fotos de catálogo.
+     Dimensiones recomendadas: mínimo 800px en el lado más corto
+     ============================================================ -->
+<section id="galeria" style="padding-bottom:0">
+  <div style="text-align:center; margin-bottom:48px;">
+    <p class="section-label">Vida mateira</p>
+    <h2 class="section-title">El mate en tu mundo</h2>
+  </div>
+</section>
+<div class="galeria-grid" style="padding: 0 5% 90px; background: var(--beige);">
+  <!-- CAMBIAR → foto grande principal: la mejor foto lifestyle del IG -->
+  <div class="galeria-item g1">
+    <img src="https://instagram.fmvd4-1.fna.fbcdn.net/v/t51.82787-15/670275295_18068680754398326_4917609497822513251_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=110&ig_cache_key=Mzg3MzMwMTUyNTU4NjQxMTcwMTE4MDY4NjgwNzQ4Mzk4MzI2.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjU0MHg5NjAuc2RyLkMzIn0%3D&_nc_ohc=3Hg09J9TikAQ7kNvwHsoqbz&_nc_oc=AdqLHbHk-U9Fq87jnl9TzqLH7oeaYEm7vm-erImI2EvV6wAJnzKbxq_KELeiSX0Aef4&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fmvd4-1.fna&_nc_gid=LYh7sy9Xh7ovn1H-qETNEg&_nc_ss=7a32e&oh=00_Af3BwYWmH-jsR63w4M9veW3TOAx9e321Flz4OV8K6H6hbA&oe=69E71B42" alt="Momento de mate">
+  </div>
+  <!-- CAMBIAR → foto 2 -->
+  <div class="galeria-item g2">
+    <img src="https://instagram.fmvd1-1.fna.fbcdn.net/v/t51.71878-15/658933965_1265564045126674_1827841021747693728_n.jpg?stp=dst-jpegr_e15_tt6&_nc_cat=103&ig_cache_key=Mzg2NjY1Mjc5NDA2NTg0NzA2NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjY0MHgxMTM2Lmhkci5DMyJ9&_nc_ohc=mbNxjOLSnUEQ7kNvwG7XbU0&_nc_oc=Adpj2YE5aFkH0a-bNzUFRrCXoTOB0-n2NSIT3U9-VBaF0qZcGDmlJ61l_gPbQ3GETiM&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&se=-1&_nc_ht=instagram.fmvd1-1.fna&_nc_gid=LYh7sy9Xh7ovn1H-qETNEg&_nc_ss=7a32e&oh=00_Af2XEzUdIr5DH3hjJU4t3Gte5yhx-hle3gE2sss7Epl7ug&oe=69E74405" alt="Atardecer campestre">
+  </div>
+  <!-- CAMBIAR → foto 3 -->
+  <div class="galeria-item g3">
+    <img src="https://instagram.fmvd2-2.fna.fbcdn.net/v/t51.82787-15/660057075_18067611395398326_8079291951315285368_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=111&ig_cache_key=Mzg2NDU1MTA3NzI0NTI0NjU4MTE4MDY3NjExMzg5Mzk4MzI2.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjU0MHg5NjAuc2RyLkMzIn0%3D&_nc_ohc=hDhYh5J_YB4Q7kNvwE1H5Fx&_nc_oc=AdpoFVKDmZbPqfLE1kgLx3d6pa1eYC_dA6iBf1u4MBd8L56Jo25X-JWy0RC4QIcW-LM&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fmvd2-2.fna&_nc_gid=LYh7sy9Xh7ovn1H-qETNEg&_nc_ss=7a32e&oh=00_Af1BS48B-dt3HaSFjAlymp-zKV839uXNdBclTYTpnxxRVg&oe=69E740EB" alt="Manos artesanas">
+  </div>
+  <!-- CAMBIAR → foto 4 -->
+  <div class="galeria-item g4">
+    <img src="https://instagram.fmvd4-1.fna.fbcdn.net/v/t51.82787-15/656151291_18065410019398326_255715843247305992_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&ig_cache_key=Mzg2MjM4MDg2OTQyODYzNzE2NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjE0NDB4MTcwMS5zZHIuQzMifQ%3D%3D&_nc_ohc=yvcfTOl8_E0Q7kNvwH0BFct&_nc_oc=Adq0QHavE2_nTasqMcpdMwZ1SThAbZyz_HSKLDs6jKae8BWIhXYDrwMIPfEZX_W6QP4&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fmvd4-1.fna&_nc_gid=wc6TWXgb0GIIhk0ge5_UKA&_nc_ss=7a32e&oh=00_Af24WgoSH6kvUX0GX8WfjyZbKeRnrboGwBZlovyGGznpng&oe=69E71E2E" alt="Ritual del mate">
+  </div>
+  <!-- CAMBIAR → foto 5 -->
+  <div class="galeria-item g5">
+    <img src="https://instagram.fmvd4-1.fna.fbcdn.net/v/t51.82787-15/656453725_18065409908398326_8844659075127108370_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&ig_cache_key=Mzg2MjM4MDI3ODc5NTExNDgyNA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjE0NDB4MTkyMC5zZHIuQzMifQ%3D%3D&_nc_ohc=U22xJcD4nBgQ7kNvwF7XBa0&_nc_oc=AdqyJ39pKjs0kC907VtoFldrs0hfLPrQ1OqXMzgrkBpOHl9iYG3oK1EEltUjD41e9SE&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fmvd4-1.fna&_nc_gid=wc6TWXgb0GIIhk0ge5_UKA&_nc_ss=7a32e&oh=00_Af00-2QvpxZBlqmweFBR8LaafAFIHY1EvNBJrsX5PBEiIA&oe=69E719D3" alt="Vida mateira">
+  </div>
+</div>
+
+<!-- ============================================================
+     HISTORIA DE MARCA
+     CAMBIAR: TODA esta sección con tu historia real.
+     Mencioná: quién sos, cómo empezaste, qué te inspiró, dónde trabajás.
+     También cambiá las dos fotos (artesano trabajando + detalle de producto)
+     ============================================================ -->
+<section id="historia" style="background:var(--blanco)">
+  <div class="historia-inner">
+    <div class="historia-img">
+      <!-- CAMBIAR → foto del artesano/artesana trabajando, luz natural, auténtica -->
+      <div class="historia-foto">
+        <img src="https://instagram.fmvd1-1.fna.fbcdn.net/v/t51.71878-15/670233365_2521950321570683_7683594395360786594_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=103&ig_cache_key=Mzg3MzIzODUyMjY2OTE3ODI1Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjY0MHgxMTM2LnNkci5DMyJ9&_nc_ohc=zlcWeWqusVcQ7kNvwFuONas&_nc_oc=AdqZeLjrxKbtkPNlUDbar86KaKU-jQntemgr4aw49zX-h_J4Mqgpqcpbw7pjr1tmE4Q&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fmvd1-1.fna&_nc_gid=LYh7sy9Xh7ovn1H-qETNEg&_nc_ss=7a32e&oh=00_Af2CLMOw9OKmICYbUw-D6QmaIGQGvlZTG-duFw7OY8O7xw&oe=69E7258B" alt="Artesano JP">
+      </div>
+      <!-- CAMBIAR → foto secundaria: detalle de manos o producto -->
+      <div class="historia-deco">
+        <img src="https://instagram.fmvd1-1.fna.fbcdn.net/v/t51.82787-15/657166488_18065668814398326_6753709912540282318_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=100&ig_cache_key=Mzg2MzAwMzMxNzA2MDgzMDE1NzE4MDY1NjY4ODExMzk4MzI2.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjExNzR4MjA4Mi5zZHIuQzMifQ%3D%3D&_nc_ohc=hTjAjZSKJ_EQ7kNvwFC4wy8&_nc_oc=AdpIY9qY5PpVWynONr81zClvT9KJtKdhSYChCyaMPvQc8kBwRo9a_yf6ZDNua1ehIk8&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fmvd1-1.fna&_nc_gid=LYh7sy9Xh7ovn1H-qETNEg&_nc_ss=7a32e&oh=00_Af3xivooRgQP-Um4o0nTIzwDG8gtgwJ_gCypmghDqXIMIg&oe=69E72B94" alt="Detalle artesanal">
+      </div>
+    </div>
+    <div class="historia-texto">
+      <p class="section-label">Nuestra historia</p>
+      <!-- CAMBIAR → título de sección historia -->
+      <h2 class="section-title">Tradición que<br>vive en cada pieza</h2>
+      <!-- CAMBIAR → TODA esta historia con texto real y personal.
+           Cuántos años lleváis, dónde estáis, qué os inspira, anécdota real.
+           El objetivo: que el comprador sienta que conoce a quien hace las piezas. -->
+      <p style="margin-bottom:16px; font-size:1rem; color:var(--texto-gris); line-height:1.9">
+        Desde Paso Carrasco/ Alonso y trelles n⁰23, Uruguay, cada pieza nace de la misma pasión que nos enseñaron nuestros abuelos: el respeto por los materiales, la paciencia del trabajo manual y el orgullo de lo hecho con las manos.
+      </p>
+      <p style="margin-bottom:24px; font-size:1rem; color:var(--texto-gris); line-height:1.9">
+        <!-- CAMBIAR → historia específica: qué materiales usás, de dónde los traés, 
+             cómo es tu proceso de trabajo, qué hace única a tu técnica -->
+        [informacion demo]
+      </p>
+      <div style="display:flex; gap:40px; margin-bottom:32px;">
+        <div>
+          <!-- CAMBIAR → años de experiencia reales -->
+          <div style="font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:700; color:var(--azul)">+5</div>
+          <div style="font-size:0.85rem; color:var(--texto-gris)">años de oficio</div>
+        </div>
+        <div>
+          <!-- CAMBIAR → cantidad real de piezas entregadas -->
+          <div style="font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:700; color:var(--azul)">+500</div>
+          <div style="font-size:0.85rem; color:var(--texto-gris)">piezas entregadas</div>
+        </div>
+        <div>
+          <!-- CAMBIAR → dato real: reseñas 5 estrellas, envíos al exterior, etc. -->
+          <div style="font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:700; color:var(--azul)">100%</div>
+          <div style="font-size:0.85rem; color:var(--texto-gris)">clientes satisfechos</div>
+        </div>
+      </div>
+      <!-- CAMBIAR → "JP" por tus iniciales reales o nombre artístico -->
+      <div class="historia-firma">— JP</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TIENDA
+     CAMBIAR: nombre, precio, categoría y foto de CADA producto.
+     Los data-categoria deben ser: "mates", "bombillas", "termos", "kits"
+     ============================================================ -->
+<section id="tienda">
+  <div style="text-align:center; margin-bottom:48px;">
+    <p class="section-label">Todos los productos</p>
+    <h2 class="section-title">Nuestra colección</h2>
+  </div>
+  <div class="filtros">
+    <button class="filtro-btn activo" onclick="filtrarTienda('todos', this)">Todos</button>
+    <button class="filtro-btn" onclick="filtrarTienda('mates', this)">Mates</button>
+    <button class="filtro-btn" onclick="filtrarTienda('bombillas', this)">Bombillas</button>
+    <button class="filtro-btn" onclick="filtrarTienda('termos', this)">Materas</button>
+    <button class="filtro-btn" onclick="filtrarTienda('kits', this)">Kits</button>
+  </div>
+  <div class="productos-grid" id="productos-grid">
+
+    <!-- CAMBIAR → cada producto: foto real, nombre real, precio real, categoría correcta -->
+    <!-- Producto 1 -->
+    <div class="producto-card" data-categoria="mates" onclick="abrirProducto('mate-1')">
+      <div class="producto-img">
+        <!-- CAMBIAR → foto real del producto -->
+        <img src="https://instagram.fmvd4-1.fna.fbcdn.net/v/t51.82787-15/670275295_18068680754398326_4917609497822513251_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=110&ig_cache_key=Mzg3MzMwMTUyNTU4NjQxMTcwMTE4MDY4NjgwNzQ4Mzk4MzI2.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjU0MHg5NjAuc2RyLkMzIn0%3D&_nc_ohc=3Hg09J9TikAQ7kNvwHsoqbz&_nc_oc=AdqLHbHk-U9Fq87jnl9TzqLH7oeaYEm7vm-erImI2EvV6wAJnzKbxq_KELeiSX0Aef4&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fmvd4-1.fna&_nc_gid=LYh7sy9Xh7ovn1H-qETNEg&_nc_ss=7a32e&oh=00_Af3BwYWmH-jsR63w4M9veW3TOAx9e321Flz4OV8K6H6hbA&oe=69E71B42" alt="Mate artesanal calabaza">
+        <span class="producto-tag">Mates</span>
+      </div>
+      <div class="producto-info">
+        <!-- CAMBIAR → nombre real del producto -->
+        <h3 class="producto-nombre">Mate calabaza premium</h3>
+        <!-- CAMBIAR → precio real -->
+        <div class="producto-precio">$490</div>
+        <a href="#" class="btn btn-secondary" style="font-size:0.85rem; padding:10px 20px; width:100%; justify-content:center;" onclick="event.stopPropagation(); abrirProducto('mate-1')">Ver producto</a>
+      </div>
+    </div>
+
+    <!-- Producto 2 -->
+    <div class="producto-card" data-categoria="bombillas" onclick="abrirProducto('bombilla-1')">
+      <div class="producto-img">
+        <img src="https://instagram.fmvd3-1.fna.fbcdn.net/v/t51.82787-15/658763446_18064352369398326_1188769021464353086_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=104&ig_cache_key=Mzg2MDYzMjc5NDM0MzMxMzMyODE4MDY0MzUyMzYzMzk4MzI2.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjExNzl4MjA5Ni5zZHIuQzMifQ%3D%3D&_nc_ohc=ib5MF0Ft-HUQ7kNvwHksj4m&_nc_oc=AdreAaPRPt55-IOpKaScmAweE-i8Xgn_3SLLMtTvyTC0Nl-x3yL3wMd9jvoawTYIfHQ&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fmvd3-1.fna&_nc_gid=wc6TWXgb0GIIhk0ge5_UKA&_nc_ss=7a32e&oh=00_Af0bRAIpGPs1DK9UkJygDts9r2xJqEjcTaiO61HVYjVYXQ&oe=69E7209B" alt="Bombilla alpaca">
+        <span class="producto-tag">Bombillas</span>
+      </div>
+      <div class="producto-info">
+        <h3 class="producto-nombre">Bombilla alpaca tornada</h3>
+        <div class="producto-precio">$290</div>
+        <a href="#" class="btn btn-secondary" style="font-size:0.85rem; padding:10px 20px; width:100%; justify-content:center;" onclick="event.stopPropagation(); abrirProducto('bombilla-1')">Ver producto</a>
+      </div>
+    </div>
+
+    <!-- Producto 3 -->
+    <div class="producto-card" data-categoria="termos" onclick="abrirProducto('termo-1')">
+      <div class="producto-img">
+        <img src="https://instagram.fmvd1-1.fna.fbcdn.net/v/t51.71878-15/670233365_2521950321570683_7683594395360786594_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=103&ig_cache_key=Mzg3MzIzODUyMjY2OTE3ODI1Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjY0MHgxMTM2LnNkci5DMyJ9&_nc_ohc=zlcWeWqusVcQ7kNvwFuONas&_nc_oc=AdqZeLjrxKbtkPNlUDbar86KaKU-jQntemgr4aw49zX-h_J4Mqgpqcpbw7pjr1tmE4Q&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fmvd1-1.fna&_nc_gid=LYh7sy9Xh7ovn1H-qETNEg&_nc_ss=7a32e&oh=00_Af2CLMOw9OKmICYbUw-D6QmaIGQGvlZTG-duFw7OY8O7xw&oe=69E7258B" alt="Termo artesanal">
+        <span class="producto-tag">Termos</span>
+      </div>
+      <div class="producto-info">
+        <h3 class="producto-nombre">Matera funda cuero</h3>
+        <div class="producto-precio">$890</div>
+        <a href="#" class="btn btn-secondary" style="font-size:0.85rem; padding:10px 20px; width:100%; justify-content:center;" onclick="event.stopPropagation(); abrirProducto('termo-1')">Ver producto</a>
+      </div>
+    </div>
+
+    <!-- Producto 4 -->
+    <div class="producto-card" data-categoria="kits" onclick="abrirProducto('kit-basico')">
+      <div class="producto-img">
+        <img src="https://instagram.fmvd3-1.fna.fbcdn.net/v/t51.82787-15/657312773_18065659289398326_9086622405830735798_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&ig_cache_key=Mzg2Mjk3NDE2MTYzOTg3OTUwMg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjE0NDB4MTgwMC5zZHIuQzMifQ%3D%3D&_nc_ohc=YyGld7dzLFEQ7kNvwFB-Lgr&_nc_oc=Adpj4kbYe09AMLy21baQXROi6e486Ep3bTPnxS9tfPgYQxt37BUaEn7GbSoGMf733dY&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fmvd3-1.fna&_nc_gid=LYh7sy9Xh7ovn1H-qETNEg&_nc_ss=7a32e&oh=00_Af090nN-0IQxzBciCQP5MUqqDMkNSJkVX0Tjszw-2OJtyw&oe=69E72937" alt="Kit básico">
+        <span class="producto-tag">Kits</span>
+      </div>
+      <div class="producto-info">
+        <h3 class="producto-nombre">Kit básico mateiro</h3>
+        <div class="producto-precio">$890</div>
+        <a href="#" class="btn btn-secondary" style="font-size:0.85rem; padding:10px 20px; width:100%; justify-content:center;" onclick="event.stopPropagation(); abrirProducto('kit-basico')">Ver producto</a>
+      </div>
+    </div>
+
+    <!-- Producto 5 -->
+    <div class="producto-card" data-categoria="mates" onclick="abrirProducto('mate-2')">
+      <div class="producto-img">
+        <img src="https://instagram.fmvd4-1.fna.fbcdn.net/v/t51.82787-15/670275295_18068680754398326_4917609497822513251_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=110&ig_cache_key=Mzg3MzMwMTUyNTU4NjQxMTcwMTE4MDY4NjgwNzQ4Mzk4MzI2.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjU0MHg5NjAuc2RyLkMzIn0%3D&_nc_ohc=3Hg09J9TikAQ7kNvwHsoqbz&_nc_oc=AdqLHbHk-U9Fq87jnl9TzqLH7oeaYEm7vm-erImI2EvV6wAJnzKbxq_KELeiSX0Aef4&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fmvd4-1.fna&_nc_gid=LYh7sy9Xh7ovn1H-qETNEg&_nc_ss=7a32e&oh=00_Af3BwYWmH-jsR63w4M9veW3TOAx9e321Flz4OV8K6H6hbA&oe=69E71B42" alt="Mate madera">
+        <span class="producto-tag">Mates</span>
+      </div>
+      <div class="producto-info">
+        <!-- CAMBIAR → nombre y precio reales -->
+        <h3 class="producto-nombre">Mate quebracho tallado</h3>
+        <div class="producto-precio">$650</div>
+        <a href="#" class="btn btn-secondary" style="font-size:0.85rem; padding:10px 20px; width:100%; justify-content:center;" onclick="event.stopPropagation(); abrirProducto('mate-2')">Ver producto</a>
+      </div>
+    </div>
+
+    <!-- Producto 6 -->
+    <div class="producto-card" data-categoria="kits" onclick="abrirProducto('kit-regalo')">
+      <div class="producto-img">
+        <img src="https://instagram.fmvd3-1.fna.fbcdn.net/v/t51.82787-15/657312773_18065659289398326_9086622405830735798_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&ig_cache_key=Mzg2Mjk3NDE2MTYzOTg3OTUwMg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjE0NDB4MTgwMC5zZHIuQzMifQ%3D%3D&_nc_ohc=YyGld7dzLFEQ7kNvwFB-Lgr&_nc_oc=Adpj4kbYe09AMLy21baQXROi6e486Ep3bTPnxS9tfPgYQxt37BUaEn7GbSoGMf733dY&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fmvd3-1.fna&_nc_gid=LYh7sy9Xh7ovn1H-qETNEg&_nc_ss=7a32e&oh=00_Af090nN-0IQxzBciCQP5MUqqDMkNSJkVX0Tjszw-2OJtyw&oe=69E72937" alt="Kit regalo">
+        <span class="producto-tag">Kits</span>
+      </div>
+      <div class="producto-info">
+        <h3 class="producto-nombre">Kit regalo premium</h3>
+        <div class="producto-precio">$2.490</div>
+        <a href="#" class="btn btn-secondary" style="font-size:0.85rem; padding:10px 20px; width:100%; justify-content:center;" onclick="event.stopPropagation(); abrirProducto('kit-regalo')">Ver producto</a>
+      </div>
+    </div>
+
+    <!-- Producto 7 -->
+    <div class="producto-card" data-categoria="bombillas">
+      <div class="producto-img">
+        <img src="https://instagram.fmvd3-1.fna.fbcdn.net/v/t51.82787-15/658763446_18064352369398326_1188769021464353086_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=104&ig_cache_key=Mzg2MDYzMjc5NDM0MzMxMzMyODE4MDY0MzUyMzYzMzk4MzI2.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjExNzl4MjA5Ni5zZHIuQzMifQ%3D%3D&_nc_ohc=ib5MF0Ft-HUQ7kNvwHksj4m&_nc_oc=AdreAaPRPt55-IOpKaScmAweE-i8Xgn_3SLLMtTvyTC0Nl-x3yL3wMd9jvoawTYIfHQ&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fmvd3-1.fna&_nc_gid=wc6TWXgb0GIIhk0ge5_UKA&_nc_ss=7a32e&oh=00_Af0bRAIpGPs1DK9UkJygDts9r2xJqEjcTaiO61HVYjVYXQ&oe=69E7209B" alt="Bombilla alpaca">
+        <span class="producto-tag">Bombillas</span>
+      </div>
+      <div class="producto-info">
+        <!-- CAMBIAR → nombre y precio reales -->
+        <h3 class="producto-nombre">Bombilla dorada coiled</h3>
+        <div class="producto-precio">$390</div>
+        <a href="#" class="btn btn-secondary" style="font-size:0.85rem; padding:10px 20px; width:100%; justify-content:center;">Ver producto</a>
+      </div>
+    </div>
+
+    <!-- Producto 8 -->
+    <div class="producto-card" data-categoria="kits" onclick="abrirProducto('kit-completo')">
+      <div class="producto-img">
+        <img src="https://instagram.fmvd3-1.fna.fbcdn.net/v/t51.82787-15/657312773_18065659289398326_9086622405830735798_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&ig_cache_key=Mzg2Mjk3NDE2MTYzOTg3OTUwMg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjE0NDB4MTgwMC5zZHIuQzMifQ%3D%3D&_nc_ohc=YyGld7dzLFEQ7kNvwFB-Lgr&_nc_oc=Adpj4kbYe09AMLy21baQXROi6e486Ep3bTPnxS9tfPgYQxt37BUaEn7GbSoGMf733dY&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fmvd3-1.fna&_nc_gid=LYh7sy9Xh7ovn1H-qETNEg&_nc_ss=7a32e&oh=00_Af090nN-0IQxzBciCQP5MUqqDMkNSJkVX0Tjszw-2OJtyw&oe=69E72937" alt="Kit regalo">
+        <span class="producto-tag">Kits</span>
+      </div>
+      <div class="producto-info">
+        <h3 class="producto-nombre">Kit completo gaucho</h3>
+        <div class="producto-precio">$1.890</div>
+        <a href="#" class="btn btn-dorado" style="font-size:0.85rem; padding:10px 20px; width:100%; justify-content:center;" onclick="event.stopPropagation(); abrirProducto('kit-completo')">Ver producto</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     MODAL DE PRODUCTO
+     CAMBIAR: nombre, descripción, beneficios, precio de cada producto.
+     Los datos se cargan dinámicamente desde el JS (ver abajo).
+     ============================================================ -->
+<div class="modal-overlay" id="modal-overlay" onclick="cerrarModal(event)">
+  <div class="modal" style="position:relative">
+    <button class="modal-cerrar" onclick="cerrarModal()">✕</button>
+    <div class="modal-galeria">
+      <div class="modal-img-principal">
+        <img id="modal-img" src="" alt="Producto">
+      </div>
+      <div class="modal-thumbnails" id="modal-thumbs"></div>
+    </div>
+    <div class="modal-info">
+      <div>
+        <div id="modal-tag" style="font-size:0.75rem; color:var(--dorado); text-transform:uppercase; letter-spacing:0.1em; font-weight:600; margin-bottom:8px;"></div>
+        <h2 class="modal-nombre" id="modal-nombre"></h2>
+      </div>
+      <p class="modal-desc" id="modal-desc"></p>
+      <ul class="modal-beneficios" id="modal-beneficios"></ul>
+      <div class="modal-precio" id="modal-precio"></div>
+      <div class="modal-btns">
+        <!-- CAMBIAR → número de WhatsApp en el href -->
+        <a id="modal-whatsapp" href="#" target="_blank" class="btn btn-primary" style="width:100%; justify-content:center;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Comprar ahora
+        </a>
+        <a id="modal-consulta" href="#" target="_blank" class="btn btn-secondary" style="width:100%; justify-content:center; font-size:0.9rem;">
+          Consultar por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     WHATSAPP FLOTANTE
+     CAMBIAR: número de WhatsApp en el href
+     ============================================================ -->
+<div class="whatsapp-float">
+  <div class="whatsapp-bubble">¿Te ayudamos a elegir? 💬</div>
+  <!-- CAMBIAR → número real (formato: 5939XXXXXXXX para Uruguay) -->
+  <a href="https://wa.me/59899000000?text=Hola!%20Vi%20su%20web%20y%20me%20interesa%20un%20mate%20artesanal" 
+     target="_blank" 
+     class="whatsapp-btn"
+     title="Escribinos por WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<!-- ============================================================
+     FOOTER
+     CAMBIAR: nombre, descripción, links, redes sociales, dirección, año
+     ============================================================ -->
+<footer id="contacto">
+  <div class="footer-grid">
+    <div class="footer-marca">
+      <!-- CAMBIAR → nombre de marca -->
+      <h3>JP <span>Artesanías</span></h3>
+      <!-- CAMBIAR → descripción breve de la marca -->
+      <p>Artesanías uruguayas con identidad gaucha. Mate, bombillas, materas y kits hechos con dedicación y tradición.</p>
+      <div style="margin-top:20px; display:flex; gap:12px;">
+        <!-- CAMBIAR → link real al IG -->
+        <a href="https://www.instagram.com/jpartesaniasuy/" target="_blank" style="display:flex; align-items:center; gap:6px; color:var(--dorado); font-size:0.85rem; font-weight:500;">
+          📸 @jpartesaniasuy
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Productos</h4>
+      <ul>
+        <li><a href="#tienda">Mates</a></li>
+        <li><a href="#tienda">Bombillas</a></li>
+        <li><a href="#tienda">materas</a></li>
+        <li><a href="#kits">Kits</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Nosotros</h4>
+      <ul>
+        <li><a href="#historia">Historia</a></li>
+        <li><a href="#porque">Por qué elegirnos</a></li>
+        <!-- CAMBIAR → agregar link a políticas de envío, devoluciones, etc. -->
+        <li><a href="#">Envíos</a></li>
+        <li><a href="#">Preguntas frecuentes</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <!-- CAMBIAR → número real -->
+        <li><a href="https://wa.me/59899000000" target="_blank">WhatsApp</a></li>
+        <!-- CAMBIAR → mail real -->
+        <li><a href="mailto:demo@jpartesanias.uy">demo@jpartesanias.uy</a></li>
+        <!-- CAMBIAR → IG real -->
+        <li><a href="https://www.instagram.com/jpartesaniasuy/" target="_blank">Instagram</a></li>
+        <!-- CAMBIAR → si tenés envíos, ciudad/país -->
+        <li><a href="#">Envíos a todo Uruguay</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <!-- CAMBIAR → año y nombre legal -->
+    <p>© 2025 JP Artesanías UY. Todos los derechos reservados.</p>
+    <div class="footer-social">
+      <!-- CAMBIAR → links reales a redes sociales -->
+      <a href="https://www.instagram.com/jpartesaniasuy/" target="_blank" title="Instagram">IG</a>
+      <a href="https://wa.me/59899000000" target="_blank" title="WhatsApp">WA</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+     CAMBIAR: solo los datos de productos en el objeto `productos`.
+     El resto del código NO tocar.
+     ============================================================ -->
+<script>
+// ============================================================
+// CAMBIAR → datos de cada producto
+// Agregá/eliminá productos según tu catálogo real.
+// imgs: array de URLs de imágenes del IG o tuyas
+// beneficios: array de bullets, max 4-5
+// precio: precio en UYU (o USD si vendés así)
+// wa: número de WhatsApp + mensaje prefijado (codificá espacios como %20)
+// ============================================================
+const productos = {
+  'mate-1': {
+    nombre: 'Mate calabaza premium',
+    tag: 'Mates',
+    desc: 'Mate artesanal de calabaza curada a mano. Cada pieza es única e irrepetible, trabajada con el cuidado de quien respeta el ritual.', // CAMBIAR
+    beneficios: ['Hecho a mano, piezas únicas', 'Calabaza curada, lista para usar', 'Duradera y resistente', 'Ideal para uso diario'], // CAMBIAR
+    precio: '$490', // CAMBIAR
+    imgs: [
+      'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80', // CAMBIAR → fotos reales del producto
+      'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600&q=80',
+      'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=80',
+    ],
+    wa: 'https://wa.me/59899000000?text=Hola!%20Quiero%20el%20Mate%20calabaza%20premium' // CAMBIAR número
+  },
+  'mate-2': {
+    nombre: 'Mate quebracho tallado',
+    tag: 'Mates',
+    desc: 'Tallado en madera de quebracho, una de las maderas más nobles del territorio uruguayo. Resistente, cálido, con carácter.',
+    beneficios: ['Madera quebracho maciza', 'Talla artesanal única', 'Diseño gauchesco moderno', 'Excelente aislación térmica'],
+    precio: '$650',
+    imgs: [
+      'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600&q=80',
+      'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80',
+    ],
+    wa: 'https://wa.me/59899000000?text=Hola!%20Quiero%20el%20Mate%20quebracho%20tallado'
+  },
+  'bombilla-1': {
+    nombre: 'Bombilla alpaca tornada',
+    tag: 'Bombillas',
+    desc: 'Bombilla en alpaca tornada a mano. Acabado liso, filtro eficiente, diseño clásico que dura generaciones.',
+    beneficios: ['Alpaca de alta calidad', 'Filtro de malla fina', 'Tornada artesanalmente', 'Fácil limpieza'],
+    precio: '$290',
+    imgs: [
+      'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80',
+    ],
+    wa: 'https://wa.me/59899000000?text=Hola!%20Quiero%20la%20Bombilla%20alpaca%20tornada'
+  },
+  'termo-1': {
+    nombre: 'Termo 1L funda cuero',
+    tag: 'Termos',
+    desc: 'Termo de acero inoxidable con funda artesanal en cuero. Mantiene el agua caliente hasta 12 horas.',
+    beneficios: ['Acero inoxidable doble pared', 'Funda cuero genuino', '12 horas de temperatura', 'Capacidad 1 litro'],
+    precio: '$890',
+    imgs: [
+      'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600&q=80',
+    ],
+    wa: 'https://wa.me/59899000000?text=Hola!%20Quiero%20el%20Termo%201L%20funda%20cuero'
+  },
+  'kit-basico': {
+    nombre: 'Kit básico mateiro',
+    tag: 'Kits',
+    desc: 'Todo lo esencial para iniciarte en el ritual del mate con productos artesanales de calidad.',
+    beneficios: ['Mate calabaza artesanal', 'Bombilla alpaca', 'Funda de cuero', 'Envío incluido a todo Uruguay'],
+    precio: '$890',
+    imgs: [
+      'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600&q=80',
+      'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80',
+    ],
+    wa: 'https://wa.me/59899000000?text=Hola!%20Quiero%20el%20Kit%20básico%20mateiro'
+  },
+  'kit-completo': {
+    nombre: 'Kit completo gaucho',
+    tag: 'Kits',
+    desc: 'La experiencia gaucha completa. Para quien toma el mate en serio y quiere rodearse de lo mejor.',
+    beneficios: ['Mate artesanal premium', 'Bombilla plateada', 'Termo 1L con funda cuero', 'Matera artesanal de cuero'],
+    precio: '$1.890',
+    imgs: [
+      'https://images.unsplash.com/photo-1481833761820-0509d3217039?w=600&q=80',
+      'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600&q=80',
+    ],
+    wa: 'https://wa.me/59899000000?text=Hola!%20Quiero%20el%20Kit%20completo%20gaucho'
+  },
+  'kit-regalo': {
+    nombre: 'Kit regalo premium',
+    tag: 'Kits',
+    desc: 'El regalo que siempre se recuerda. Packaging especial en caja de madera grabada, ideal para cualquier ocasión.',
+    beneficios: ['Caja de madera grabada', 'Selección premium de artesanías', 'Tarjeta personalizada incluida', 'Presentación de lujo'],
+    precio: '$2.490',
+    imgs: [
+      'https://images.unsplash.com/photo-1512756290469-ec264b7fbf87?w=600&q=80',
+    ],
+    wa: 'https://wa.me/59899000000?text=Hola!%20Quiero%20el%20Kit%20regalo%20premium'
+  }
+};
+
+// ============================================================
+// NO CAMBIAR — lógica del modal
+// ============================================================
+function abrirProducto(id) {
+  const p = productos[id];
+  if (!p) return;
+  document.getElementById('modal-img').src = p.imgs[0];
+  document.getElementById('modal-nombre').textContent = p.nombre;
+  document.getElementById('modal-tag').textContent = p.tag;
+  document.getElementById('modal-desc').textContent = p.desc;
+  document.getElementById('modal-precio').textContent = p.precio;
+
+  const beneficiosEl = document.getElementById('modal-beneficios');
+  beneficiosEl.innerHTML = p.beneficios.map(b => `<li>${b}</li>`).join('');
+
+  const thumbsEl = document.getElementById('modal-thumbs');
+  thumbsEl.innerHTML = p.imgs.map((img, i) =>
+    `<div class="modal-thumb ${i===0?'activo':''}" onclick="cambiarImg('${img}', this)">
+      <img src="${img}" alt="">
+    </div>`
+  ).join('');
+
+  document.getElementById('modal-whatsapp').href = p.wa;
+  document.getElementById('modal-consulta').href = p.wa;
+  document.getElementById('modal-overlay').classList.add('abierto');
+  document.body.style.overflow = 'hidden';
+}
+
+function cambiarImg(src, el) {
+  document.getElementById('modal-img').src = src;
+  document.querySelectorAll('.modal-thumb').forEach(t => t.classList.remove('activo'));
+  el.classList.add('activo');
+}
+
+function cerrarModal(e) {
+  if (e && e.target !== document.getElementById('modal-overlay') && !e.target.closest('.modal-cerrar')) return;
+  if (!e) {
+    document.getElementById('modal-overlay').classList.remove('abierto');
+    document.body.style.overflow = '';
+    return;
+  }
+  document.getElementById('modal-overlay').classList.remove('abierto');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') cerrarModal();
+});
+
+// ============================================================
+// NO CAMBIAR — lógica de filtros
+// ============================================================
+function filtrarTienda(cat, btn) {
+  document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('activo'));
+  if (btn) btn.classList.add('activo');
+  document.querySelectorAll('.producto-card').forEach(card => {
+    if (cat === 'todos' || card.dataset.categoria === cat) {
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+function filtrarCategoria(cat) {
+  document.getElementById('tienda').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => {
+    const btn = document.querySelector(`.filtro-btn[onclick*="'${cat}'"]`);
+    filtrarTienda(cat, btn);
+  }, 600);
+}
+
+// ============================================================
+// NO CAMBIAR — animaciones de entrada con IntersectionObserver
+// ============================================================
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      entry.target.style.animationDelay = `${i * 0.1}s`;
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.kit-card, .categoria-card, .producto-card, .porque-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+
+const observerCallback = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.kit-card, .categoria-card, .producto-card, .porque-item').forEach(el => {
+  observerCallback.observe(el);
+});
+</script>
+
+</body>
+</html>
